@@ -1,0 +1,21 @@
+[project]
+name = "fluxor"
+version = "0.1.0"
+description = "3D Drone Delivery Trajectory Simulator Backend App"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.121.0",
+    "matplotlib>=3.10.7",
+    "netcdf4>=1.7.3",
+    "numpy>=2.3.4",
+    "plotly>=6.3.1",
+    "plotly-stubs>=0.0.6",
+    "pydantic-settings>=2.11.0",
+    "scipy>=1.16.3",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.4",
+]

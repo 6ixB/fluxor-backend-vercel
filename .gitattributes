@@ -1,0 +1,1 @@
+app/services/data_pipeline/datasets/**/*.nc filter=lfs diff=lfs merge=lfs -text
