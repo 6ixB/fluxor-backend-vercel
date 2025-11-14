@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    container_name: fluxor-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    env_file:
+      - .env
+    command: ["fastapi", "run", "--workers", "4", "app/main.py"]
