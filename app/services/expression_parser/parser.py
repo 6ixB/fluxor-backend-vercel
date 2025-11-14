@@ -33,8 +33,8 @@ _ALLOWED_FUNCS: Dict[str, Callable] = {
     "ceil": np.ceil,
     # optional convenience
     "abs": np.abs,
-    "minimum": np.minimum,
-    "maximum": np.maximum,
+    "min": np.minimum,
+    "max": np.maximum,
 }
 
 _ALLOWED_CONSTS: Dict[str, Float] = {"pi": Float(np.pi), "e": Float(np.e)}
