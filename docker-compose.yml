@@ -10,5 +10,5 @@ services:
       PYTHONUNBUFFERED: "1"
     ports:
       - "8000:8000"
-    command: ["fastapi", "run", "--workers", "4", "app/main.py"]
+    command: ["fastapi", "run", "--workers", "4", "main.py"]
     restart: always

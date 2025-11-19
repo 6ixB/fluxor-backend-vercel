@@ -1,8 +1,8 @@
-FROM python:3.13
+FROM python:3.13-slim
 
 ENV PYTHONUNBUFFERED=1
 
-WORKDIR /app/
+WORKDIR /app
 
 # Install uv
 COPY --from=ghcr.io/astral-sh/uv:0.5.11 /uv /uvx /bin/
@@ -25,12 +25,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 ENV PYTHONPATH=/app
 
 # Copy project configuration
-COPY ./pyproject.toml ./uv.lock /app/
+COPY ./pyproject.toml ./uv.lock ./
 
 # Copy application code
-COPY ./app /app/app
+COPY ./app ./
 
 # Final install including project code
 RUN --mount=type=cache,target=/root/.cache/uv uv sync
 
-CMD ["fastapi", "run", "--workers", "4", "app/main.py"]
+CMD ["fastapi", "run", "--workers", "4", "main.py"]
