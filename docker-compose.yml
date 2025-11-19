@@ -1,12 +1,14 @@
 services:
   app:
-    build: .
-    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: fluxor-backend
-    ports:
-      - "8000:8000"
-    environment:
-      PYTHONUNBUFFERED: "1"
     env_file:
       - .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "8000:8000"
     command: ["fastapi", "run", "--workers", "4", "app/main.py"]
+    restart: always
