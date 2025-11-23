@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.models import SimulationConfigDto, SimulationResultEntity
+from app.models.simulations import SimulationConfigDto, SimulationResultEntity
 from app.services.trajectory import config, solver
 from app.services.data_pipeline.types import Float
 from app.services.expression_parser.parser import compile_safe_expr, make_numeric_f
@@ -9,7 +9,9 @@ router = APIRouter(prefix="/simulations", tags=["simulations"])
 
 
 @router.post("/run", response_model=SimulationResultEntity)
-def run_simulation(simulationConfigDto: SimulationConfigDto) -> SimulationResultEntity:
+async def run_simulation(
+    simulationConfigDto: SimulationConfigDto,
+) -> SimulationResultEntity:
     """
     Run simulation based on sent simulation config.
     """
