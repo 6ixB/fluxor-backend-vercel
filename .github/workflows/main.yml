@@ -51,4 +51,6 @@ jobs:
 
       - name: Deploy using docker compose
         working-directory: ${{ github.workspace }}
-        run: docker compose up --detach --build --force-recreate
+        run: |
+          ln -sf /home/fluxor/fluxor-backend-deployment/.env .env
+          docker compose up --detach --build --force-recreate
