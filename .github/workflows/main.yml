@@ -40,3 +40,12 @@ jobs:
       - name: Build image
         working-directory: ${{ github.workspace }}
         run: docker compose build
+
+  deploy:
+    runs-on: self-hosted
+    needs: build_image
+
+    steps:
+      - name: Deploy using docker compose
+        working-directory: /home/fluxor/fluxor-backend-deployment
+        run: docker compose up --detach --build --force-recreate
