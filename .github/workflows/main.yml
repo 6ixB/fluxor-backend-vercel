@@ -46,6 +46,9 @@ jobs:
     needs: build_image
 
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
       - name: Deploy using docker compose
-        working-directory: /home/fluxor/fluxor-backend-deployment
+        working-directory: ${{ github.workspace }}
         run: docker compose up --detach --build --force-recreate
