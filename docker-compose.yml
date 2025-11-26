@@ -4,6 +4,12 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: fluxor-backend
+    environment:
+      FRONTEND_HOST: ${FRONTEND_HOST}
+      ENVIRONMENT: ${ENVIRONMENT}
+      PROJECT_NAME: ${PROJECT_NAME}
+      STACK_NAME: ${STACK_NAME}
+      BACKEND_CORS_ORIGIN: ${BACKEND_CORS_ORIGIN}
     ports:
       - "127.0.0.1:8000:8000"
     command: ["fastapi", "run", "--workers", "4", "main.py"]
