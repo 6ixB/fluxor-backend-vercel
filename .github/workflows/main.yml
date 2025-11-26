@@ -45,6 +45,13 @@ jobs:
     runs-on: self-hosted
     needs: build_image
 
+    env:
+      FRONTEND_HOST: ${{ vars.FRONTEND_HOST }}
+      ENVIRONMENT: ${{ vars.ENVIRONMENT }}
+      PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+      STACK_NAME: ${{ vars.STACK_NAME }}
+      BACKEND_CORS_ORIGINS: ${{ vars.BACKEND_CORS_ORIGINS }}
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v5
@@ -52,5 +59,9 @@ jobs:
       - name: Deploy using docker compose
         working-directory: ${{ github.workspace }}
         run: |
-          ln -sf /home/fluxor/fluxor-backend-deployment/.env .env
+          export FRONTEND_HOST="${FRONTEND_HOST}"
+          export ENVIRONMENT="${ENVIRONMENT}"
+          export PROJECT_NAME="${PROJECT_NAME}"
+          export STACK_NAME="${STACK_NAME}"
+          export BACKEND_CORS_ORIGINS="${BACKEND_CORS_ORIGINS}"
           docker compose up --detach --build --force-recreate
