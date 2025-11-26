@@ -52,12 +52,6 @@ jobs:
       - name: Deploy using docker compose
         working-directory: ${{ github.workspace }}
         run: |
-          echo ${{ vars.FRONTEND_HOST }}
-          echo ${{ vars.ENVIRONMENT }}
-          echo ${{ vars.PROJECT_NAME }}
-          echo ${{ vars.STACK_NAME }}
-          echo ${{ vars.BACKEND_CORS_ORIGINS }}
-
           export FRONTEND_HOST="${{ vars.FRONTEND_HOST }}"
           export ENVIRONMENT="${{ vars.ENVIRONMENT }}"
           export PROJECT_NAME="${{ vars.PROJECT_NAME }}"
