@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 from typing import Any
+
 import numpy as np
 from netCDF4 import Variable
-from app.services.data_pipeline.types import Float, Array
+
+from app.services.data_pipeline.types import Array, Float
 
 
 def pick_slice(var: Variable[Any], t0: int, t1: int, sidx: int) -> Array:

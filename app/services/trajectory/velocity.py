@@ -1,5 +1,7 @@
 from enum import Enum
+
 import numpy as np
+
 from app.services.data_pipeline.types import Float, Function
 
 

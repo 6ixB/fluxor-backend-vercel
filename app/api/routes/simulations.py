@@ -1,10 +1,12 @@
+from numbers import Number
+
+import numpy as np
 from fastapi import APIRouter, HTTPException
+
 from app.models.simulations import SimulationConfigDto, SimulationResultEntity
-from app.services.trajectory import config, solver
 from app.services.data_pipeline.types import Float
 from app.services.expression_parser.parser import compile_safe_expr, make_numeric_f
-from numbers import Number
-import numpy as np
+from app.services.trajectory import config, solver
 
 router = APIRouter(prefix="/simulations", tags=["simulations"])
 

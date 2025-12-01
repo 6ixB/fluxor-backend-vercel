@@ -1,7 +1,9 @@
-from app.services.data_pipeline.types import Array
 import os
+
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+
+from app.services.data_pipeline.types import Array
 
 
 def save_2d_plot_as_png(xs: Array, ys: Array, file_name: str):

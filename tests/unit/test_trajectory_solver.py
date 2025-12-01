@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from app.services.trajectory.solver import solve
-from app.services.trajectory.config import Config
 from app.services.data_pipeline.types import Float
+from app.services.trajectory.config import Config
+from app.services.trajectory.solver import solve
 
 
 def _zero_wind(_t: Float) -> Float:

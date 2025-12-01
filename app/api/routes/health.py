@@ -1,6 +1,8 @@
-from fastapi import APIRouter
-from app.models.health import HealthResponseEntity
 import datetime
+
+from fastapi import APIRouter
+
+from app.models.health import HealthResponseEntity
 
 router = APIRouter(prefix="/health", tags=["health"])
 

@@ -1,12 +1,15 @@
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Any
+from typing import Any, Final
+
 import numpy as np
 import numpy.typing as npt
 from netCDF4 import Dataset, Variable
-from app.services.data_pipeline.types import Float, Array
+
 from app.services.data_pipeline.ncdf_ops import pick_slice
+from app.services.data_pipeline.types import Array, Float
 
 
 @dataclass(frozen=True)

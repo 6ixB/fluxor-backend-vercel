@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 from typing import Tuple
-from app.services.data_pipeline.types import Float, Array
+
 import numpy as np
+
+from app.services.data_pipeline.types import Array, Float
 from app.services.trajectory.config import Config
 
 

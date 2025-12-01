@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import numpy as np
 from scipy.interpolate import CubicSpline
-from app.services.data_pipeline.types import Float, Array, Function
+
+from app.services.data_pipeline.types import Array, Float, Function
 
 
 def _to_f64(a: Array) -> Array:

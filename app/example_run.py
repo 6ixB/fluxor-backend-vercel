@@ -1,6 +1,7 @@
-from app.services.trajectory import config, solver, plot, velocity
-from app.services.data_pipeline.types import Float
 import numpy as np
+
+from app.services.data_pipeline.types import Float
+from app.services.trajectory import config, plot, solver, velocity
 
 t0 = Float(0.0)
 dt = Float(0.001)

@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import ast
 import types
-from typing import Dict, Set, Callable, Union, cast
+from typing import Callable, Dict, Set, Union, cast
+
 import numpy as np
+
 from app.services.data_pipeline.types import Float, Function
 
 _ALLOWED_PARAMS: Set[str] = {"t"}
