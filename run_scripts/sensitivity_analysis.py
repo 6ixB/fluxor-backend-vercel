@@ -11,6 +11,7 @@ steps = 3000
 ts = np.arange(t0, t0 + dt * steps, dt, dtype=Float)
 
 values = [1, 5, 25]
+assert len(values) == 3
 
 xss = []
 yss = []
@@ -26,15 +27,14 @@ assert len(labels) == 3
 
 for value in values:
     conf = config.Config(
-        # wind_vel_x=velocity.exp(
-        #     amplitude=Float(value),
-        #     angular_frequency=Float(np.pi / 4),
-        #     exponential_growth_rate=Float(1.0),
-        #     phase_shift=Float(0.0),
-        #     vertical_offset=Float(0.0),
-        #     trig_func_type=velocity.TrigFuncType.SIN,
-        # ),
-        wind_vel_x=lambda t: Float(0.0),
+        wind_vel_x=velocity.exp(
+            amplitude=Float(value),
+            angular_frequency=Float(np.pi / 4),
+            exponential_growth_rate=Float(1.0),
+            phase_shift=Float(0.0),
+            vertical_offset=Float(0.0),
+            trig_func_type=velocity.TrigFuncType.SIN,
+        ),
         wind_vel_y=lambda t: Float(0.0),
         wind_vel_z=lambda t: Float(0.0),
         drone_speed=Float(3.0),
