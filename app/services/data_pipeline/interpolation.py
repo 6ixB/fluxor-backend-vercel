@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.interpolate import CubicSpline
 
 from app.services.data_pipeline.types import Array, Float, Function
 
@@ -40,18 +39,5 @@ def polynomial(xs: Array, ys: Array, order: int) -> Function:
 
     def f(t: Float) -> Float:
         return Float(p(t))
-
-    return f
-
-
-def cubic_spline(xs: Array, ys: Array) -> Function:
-    x = _to_f64(xs)
-    y = _to_f64(ys)
-    if x.size != y.size or x.size < 2:
-        raise ValueError("need at least two points")
-    cs = CubicSpline(x, y, bc_type="not-a-knot")
-
-    def f(t: Float) -> Float:
-        return Float(cs(t))
 
     return f
