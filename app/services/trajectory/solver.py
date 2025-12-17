@@ -53,7 +53,12 @@ def solve(c: Config) -> Tuple[Tuple[Array, Array, Array], Tuple[Array, Array, Ar
 def _get_drone_velocity_components(
     x: Float, y: Float, z: Float, c: Config
 ) -> Tuple[Float, Float, Float]:
-    r = np.sqrt(x * x + y * y + z * z)
+    r = np.sqrt(
+        np.pow(x, 2, dtype=Float)
+        + np.pow(y, 2, dtype=Float)
+        + np.pow(z, 2, dtype=Float),
+        dtype=Float,
+    )
 
     if r < c.stop_tol:
         return Float(0.0), Float(0.0), Float(0.0)

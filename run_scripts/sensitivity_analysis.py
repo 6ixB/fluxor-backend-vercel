@@ -7,7 +7,7 @@ save_directory = "sensitivity_analysis"
 
 t0 = Float(0.0)
 dt = Float(0.001)
-steps = 1000
+steps = 3000
 ts = np.arange(t0, t0 + dt * steps, dt, dtype=Float)
 
 values = [1, 5, 25]
@@ -21,19 +21,23 @@ byss = []
 bzss = []
 bss = []
 
+labels = tuple(f"a = {v}" for v in values)
+assert len(labels) == 3
+
 for value in values:
     conf = config.Config(
-        wind_vel_x=velocity.exp(
-            amplitude=Float(value),
-            angular_frequency=Float(np.pi / 4),
-            exponential_growth_rate=Float(1.0),
-            phase_shift=Float(0.0),
-            vertical_offset=Float(0.0),
-            trig_func_type=velocity.TrigFuncType.SIN,
-        ),
-        wind_vel_y=lambda t: Float(1.0),
-        wind_vel_z=lambda t: Float(1.0),
-        drone_speed=Float(1.0),
+        # wind_vel_x=velocity.exp(
+        #     amplitude=Float(value),
+        #     angular_frequency=Float(np.pi / 4),
+        #     exponential_growth_rate=Float(1.0),
+        #     phase_shift=Float(0.0),
+        #     vertical_offset=Float(0.0),
+        #     trig_func_type=velocity.TrigFuncType.SIN,
+        # ),
+        wind_vel_x=lambda t: Float(0.0),
+        wind_vel_y=lambda t: Float(0.0),
+        wind_vel_z=lambda t: Float(0.0),
+        drone_speed=Float(3.0),
         dt=dt,
         steps=steps,
         t0=t0,
@@ -43,7 +47,12 @@ for value in values:
     )
 
     (xs, ys, zs), (bxs, bys, bzs) = solver.solve(conf)
-    bs = np.sqrt(np.pow(bxs, 2) + np.pow(bys, 2), np.pow(bzs, 2))
+    bs = np.sqrt(
+        np.pow(bxs, 2, dtype=Float)
+        + np.pow(bys, 2, dtype=Float)
+        + np.pow(bzs, 2, dtype=Float),
+        dtype=Float,
+    )
 
     xss.append(xs)
     yss.append(ys)
@@ -72,6 +81,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="x (m)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -82,6 +92,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="y (m)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -92,6 +103,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="z (m)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -102,6 +114,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="bx (m/s)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -112,6 +125,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="by (m/s)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -122,6 +136,7 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="bz (m/s)",
+    labels=labels,
 )
 plot.save_2d_plot_with_three_lines_as_png(
     ts,
@@ -132,4 +147,5 @@ plot.save_2d_plot_with_three_lines_as_png(
     directory=save_directory,
     x_label="t (s)",
     y_label="b (m/s)",
+    labels=labels,
 )

@@ -57,9 +57,13 @@ def load_dataset(opt: DatasetLoaderOptions) -> tuple[Array, Array, Array, Array]
     u = norm_fill(u, fv, eps)
     v = norm_fill(v, fv, eps)
 
-    base: Array = np.pow(spd, 2) - np.pow(u, 2) - np.pow(v, 2)
+    base: Array = (
+        np.pow(spd, 2, dtype=Float)
+        - np.pow(u, 2, dtype=Float)
+        - np.pow(v, 2, dtype=Float)
+    )
     base = np.where(np.isnan(spd) | np.isnan(u) | np.isnan(v), np.nan, base)
-    ws: Array = np.sqrt(np.maximum(base, 0.0))
+    ws: Array = np.sqrt(np.maximum(base, 0.0), dtype=Float)
 
     return ts, u, v, ws
 

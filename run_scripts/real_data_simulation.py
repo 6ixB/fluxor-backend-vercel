@@ -55,7 +55,12 @@ conf = config.Config(
 )
 
 (xs, ys, zs), (bxs, bys, bzs) = solver.solve(conf)
-bs = np.sqrt(np.pow(bxs, 2) + np.pow(bys, 2), np.pow(bzs, 2))
+bs = np.sqrt(
+    np.pow(bxs, 2, dtype=Float)
+    + np.pow(bys, 2, dtype=Float)
+    + np.pow(bzs, 2, dtype=Float),
+    dtype=Float,
+)
 
 
 plot.save_2d_plot_as_png(
