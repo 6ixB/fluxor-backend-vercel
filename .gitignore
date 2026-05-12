@@ -35,6 +35,8 @@ coverage.xml
 cover/
 __pypackages__/
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
