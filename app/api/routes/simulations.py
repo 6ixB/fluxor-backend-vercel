@@ -49,7 +49,7 @@ async def run_simulation(
     t0 = Float(0.0)
     dt = Float(simulationConfigDto.timeStep)
     steps = simulationConfigDto.steps
-    ts = np.arange(t0, t0 + dt * steps, dt, dtype=Float)
+    ts = t0 + dt * np.arange(steps, dtype=Float)
 
     conf = config.Config(
         wind_vel_x=vel_func_x,
@@ -65,22 +65,17 @@ async def run_simulation(
     )
 
     (xs, ys, zs), (bxs, bys, bzs) = solver.solve(conf)
-    bs = np.sqrt(
-        np.pow(bxs, 2, dtype=Float)
-        + np.pow(bys, 2, dtype=Float)
-        + np.pow(bzs, 2, dtype=Float),
-        dtype=Float,
-    )
+    bs = np.sqrt(bxs * bxs + bys * bys + bzs * bzs)
 
     simulation_result = SimulationResultEntity(
-        ts=ts.astype(float).tolist(),
-        xs=xs.astype(float).tolist(),
-        ys=ys.astype(float).tolist(),
-        zs=zs.astype(float).tolist(),
-        bxs=bxs.astype(float).tolist(),
-        bys=bys.astype(float).tolist(),
-        bzs=bzs.astype(float).tolist(),
-        bs=bs.astype(float).tolist(),
+        ts=ts.tolist(),
+        xs=xs.tolist(),
+        ys=ys.tolist(),
+        zs=zs.tolist(),
+        bxs=bxs.tolist(),
+        bys=bys.tolist(),
+        bzs=bzs.tolist(),
+        bs=bs.tolist(),
     )
 
     return simulation_result

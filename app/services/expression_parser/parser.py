@@ -94,8 +94,11 @@ def make_numeric_f(codeobj: types.CodeType) -> Function:
     if illegal:
         raise ValueError(f"Unknown names in expression: {illegal}")
 
+    globals_dict: Dict[str, object] = {"__builtins__": {}}
+    locals_dict: Dict[str, object] = dict(env)
+
     def f(t: Float) -> Float:
-        result = eval(codeobj, {"__builtins__": {}}, {**env, "t": t})
-        return cast(Float, Float(result))
+        locals_dict["t"] = t
+        return cast(Float, Float(eval(codeobj, globals_dict, locals_dict)))
 
     return f
