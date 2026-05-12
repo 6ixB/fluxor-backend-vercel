@@ -37,7 +37,7 @@ class Settings(BaseSettings):
             self.FRONTEND_HOST
         ]
 
-    PROJECT_NAME: str
+    PROJECT_NAME: str = "Fluxor"
 
 
 settings = Settings()  # type: ignore

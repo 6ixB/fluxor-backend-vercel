@@ -49,4 +49,4 @@ cython_debug/
 .idea/
 .vscode/
 .ruff_cache/
-output/
+.vercel

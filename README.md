@@ -1,6 +1,6 @@
 # Fluxor — Backend
 
-FastAPI service for simulating and returning a drone’s 3D trajectory through a time-varying wind field. Provides a health endpoint, a simulation endpoint, an RK4 trajectory solver, a safe math expression compiler for wind profiles, and helpers for plotting and NetCDF I/O.
+FastAPI service for simulating and returning a drone’s 3D trajectory through a time-varying wind field. Provides a health endpoint, a simulation endpoint, an RK4 trajectory solver, and a safe math expression compiler for wind profiles.
 
 ## Features
 
@@ -8,8 +8,7 @@ FastAPI service for simulating and returning a drone’s 3D trajectory through a
 - Health check: `GET /api/v1/health` for uptime probes.
 - Numerical solver: RK4 integrator with early-stop tolerance.
 - Safe expression compiler: whitelisted math over `t` for wind velocity.
-- CORS + env-driven config; Dockerized runtime.
-- Utilities: 2D/3D plotting helpers; NetCDF loaders/exporters.
+- CORS + env-driven config; Dockerized runtime; Vercel serverless deploy.
 
 ## Quick Start
 
@@ -55,7 +54,7 @@ docker compose --env-file .env up --build
 - Models: Pydantic DTOs in `app/models/**`.
 - Solver: RK4 integration in `app/services/trajectory/solver.py` + `config.py`.
 - Expressions: sandboxed compiler in `app/services/expression_parser/parser.py`.
-- Data pipeline: NetCDF helpers in `app/services/data_pipeline/**`.
+- Types: numpy aliases in `app/services/data_pipeline/types.py`.
 - Config: `.env` via `app/core/config.py` (pydantic-settings).
 
 Expression syntax (wind velocity):
@@ -94,6 +93,8 @@ Expression syntax (wind velocity):
 ## Project Structure (abridged)
 
 ```sh
+api/
+ index.py                 # Vercel ASGI entrypoint (re-exports app)
 app/
  main.py                  # FastAPI app + CORS
  api/
@@ -103,9 +104,9 @@ app/
    simulations.py       # POST /simulations/run
  models/                  # Pydantic DTOs
  services/
-  trajectory/            # RK4 solver, velocity, plotting
+  trajectory/            # RK4 solver + config
   expression_parser/     # Safe math expression compiler
-  data_pipeline/         # NetCDF helpers, loaders/exporters
+  data_pipeline/         # numpy type aliases
 tests/                     # Pytest unit tests
 ```
 
@@ -119,9 +120,53 @@ tests/                     # Pytest unit tests
 
 ## Deployment
 
+### Docker
+
 - Docker: `docker compose --env-file .env up --build` (exposes `127.0.0.1:8000`).
 - Docs/UI: `/docs` and `/redoc` available unless `ENVIRONMENT=production`.
 - Set `FRONTEND_HOST` and `BACKEND_CORS_ORIGINS` for CORS.
+
+### Vercel (serverless)
+
+The repo is wired for Vercel's Python serverless runtime:
+
+- [api/index.py](api/index.py) re-exports the FastAPI `app` as the ASGI handler.
+- [vercel.json](vercel.json) rewrites every request to `api/index`, so FastAPI's
+  router (including `/api/v1/...`) keeps owning the URL space.
+- [requirements.txt](requirements.txt) and [pyproject.toml](pyproject.toml)
+  pin only the runtime deps that the API request path actually imports
+  (`fastapi`, `numpy`, `pydantic-settings`). Heavy/native deps like
+  `matplotlib`, `plotly`, `netcdf4`, `pandas`, and `scipy` are no longer in
+  the project, so the deployed bundle stays well under Vercel's 250 MB
+  unzipped function limit.
+- [.vercelignore](.vercelignore) trims `tests/`, Docker files, and caches
+  from the upload.
+
+Deploy:
+
+```sh
+npm i -g vercel       # one-time
+vercel link           # link to (or create) a Vercel project
+vercel --prod         # production deploy
+```
+
+Set environment variables in the Vercel dashboard (Project → Settings →
+Environment Variables):
+
+- `PROJECT_NAME` (optional; defaults to `"Fluxor"`)
+- `ENVIRONMENT` — set to `production` to disable `/docs` and `/redoc`
+- `FRONTEND_HOST` — your deployed frontend origin (e.g. `https://fluxor.com`)
+- `BACKEND_CORS_ORIGINS` — comma-separated list of any additional allowed origins
+
+Notes / serverless caveats:
+
+- Endpoints are stateless. There are no filesystem writes anywhere in the
+  request path; Vercel's filesystem is read-only except for `/tmp`.
+- Cold-start: each function instance imports `numpy`, which is the dominant
+  cost. The slim dep list keeps cold-start fast.
+- Python version is read from [.python-version](.python-version). Lower it to
+  `3.12` if Vercel rejects `3.13` for your account (also adjust
+  `requires-python` in [pyproject.toml](pyproject.toml) to match).
 
 ## Contributing
 
