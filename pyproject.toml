@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.136.1",
-    "numpy>=2.3.4",
+    "numpy>=2.4.6",
     "pydantic-settings>=2.14.1",
 ]
 
